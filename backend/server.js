@@ -13,6 +13,12 @@ app.use(passport.initialize());  // autentimine
 
 
 /* __________________________________________-Auth____________________________________ */
+//🔹 Middleware logimiseks iga päringu kohta
+app.use((req, res, next) => {
+    console.log("Incoming request:", req.method, req.url);
+    console.log("Body:", req.body);
+    next();
+});
 
 // Routes
 app.use("/auth", require("./routes/auth"));
